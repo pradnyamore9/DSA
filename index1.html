@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DSA Programs using CPP by Pradnya More</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 5px;
+            max-height: 400px;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+        }
+        .program {
+            margin-bottom: 40px;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 5px;
+            background: #34495e;
+            color: #ecf0f1;
+            border-radius: 5px;
+        }
+        details[open] summary {
+            background: #1abc9c;
+        }
+    </style>
+</head>
+<body>
+    <h1>DSA Program USing C++ Reference ----------------by Pradnya More</h1>
+
+    <!-- Array Operations -->
+    <div class="program">
+        <details>
+            <summary>✅ Array Operations (Insert, Delete, Display)</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int a[20], n, i, choice, pos, element;
+    clrscr();
+    cout &lt;&lt; "Enter number of elements: ";
+    cin &gt;&gt; n;
+    cout &lt;&lt; "Enter elements:\n";
+    for(i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i];
+
+    do
+    {
+        cout &lt;&lt; "\n\n1. Insert";
+        cout &lt;&lt; "\n2. Delete";
+        cout &lt;&lt; "\n3. Display";
+        cout &lt;&lt; "\n4. Exit";
+        cout &lt;&lt; "\nEnter your choice: ";
+        cin &gt;&gt; choice;
+
+        switch(choice)
+        {
+            case 1:
+                cout &lt;&lt; "Enter position to insert: ";
+                cin &gt;&gt; pos;
+                cout &lt;&lt; "Enter element: ";
+                cin &gt;&gt; element;
+                for(i = n; i &gt;= pos; i--)
+                    a[i] = a[i-1];
+                a[pos-1] = element;
+                n++;
+                cout &lt;&lt; "Element inserted.";
+                break;
+            case 2:
+                cout &lt;&lt; "Enter position to delete: ";
+                cin &gt;&gt; pos;
+                for(i = pos-1; i &lt; n-1; i++)
+                    a[i] = a[i+1];
+                n--;
+                cout &lt;&lt; "Element deleted.";
+                break;
+            case 3:
+                cout &lt;&lt; "Array elements:\n";
+                for(i = 0; i &lt; n; i++)
+                    cout &lt;&lt; a[i] &lt;&lt; " ";
+                break;
+            case 4:
+                cout &lt;&lt; "Exit";
+                break;
+            default:
+                cout &lt;&lt; "Invalid choice";
+        }
+    } while(choice != 4);
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Matrix Operations -->
+    <div class="program">
+        <details>
+            <summary>✅ Matrix Operations (Add, Subtract, Multiply, Transpose)</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int a[10][10], b[10][10], c[10][10];
+    int i, j, k, r1, c1, r2, c2;
+    clrscr();
+
+    cout &lt;&lt; "Enter rows and columns of first matrix: ";
+    cin &gt;&gt; r1 &gt;&gt; c1;
+    cout &lt;&lt; "Enter elements of first matrix:\n";
+    for(i = 0; i &lt; r1; i++)
+        for(j = 0; j &lt; c1; j++)
+            cin &gt;&gt; a[i][j];
+
+    cout &lt;&lt; "\nEnter rows and columns of second matrix: ";
+    cin &gt;&gt; r2 &gt;&gt; c2;
+    cout &lt;&lt; "Enter elements of second matrix:\n";
+    for(i = 0; i &lt; r2; i++)
+        for(j = 0; j &lt; c2; j++)
+            cin &gt;&gt; b[i][j];
+
+    if(r1 == r2 &amp;&amp; c1 == c2)
+    {
+        cout &lt;&lt; "\nMatrix Addition:\n";
+        for(i = 0; i &lt; r1; i++)
+        {
+            for(j = 0; j &lt; c1; j++)
+            {
+                c[i][j] = a[i][j] + b[i][j];
+                cout &lt;&lt; c[i][j] &lt;&lt; " ";
+            }
+            cout &lt;&lt; endl;
+        }
+
+        cout &lt;&lt; "\nMatrix Subtraction:\n";
+        for(i = 0; i &lt; r1; i++)
+        {
+            for(j = 0; j &lt; c1; j++)
+            {
+                c[i][j] = a[i][j] - b[i][j];
+                cout &lt;&lt; c[i][j] &lt;&lt; " ";
+            }
+            cout &lt;&lt; endl;
+        }
+    }
+    else
+        cout &lt;&lt; "\nAddition & Subtraction not possible.";
+
+    if(c1 == r2)
+    {
+        cout &lt;&lt; "\nMatrix Multiplication:\n";
+        for(i = 0; i &lt; r1; i++)
+        {
+            for(j = 0; j &lt; c2; j++)
+            {
+                c[i][j] = 0;
+                for(k = 0; k &lt; c1; k++)
+                    c[i][j] += a[i][k] * b[k][j];
+                cout &lt;&lt; c[i][j] &lt;&lt; " ";
+            }
+            cout &lt;&lt; endl;
+        }
+    }
+    else
+        cout &lt;&lt; "\nMultiplication not possible.";
+
+    cout &lt;&lt; "\nTranspose of first matrix:\n";
+    for(i = 0; i &lt; c1; i++)
+    {
+        for(j = 0; j &lt; r1; j++)
+            cout &lt;&lt; a[j][i] &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Stack Program -->
+    <div class="program">
+        <details>
+            <summary>✅ Stack (Array) Program</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#define MAX 5
+
+void main()
+{
+    int stack[MAX], top = -1;
+    int choice, item, pos, i;
+    clrscr();
+
+    do
+    {
+        cout &lt;&lt; "\n\n--- STACK OPERATIONS ---";
+        cout &lt;&lt; "\n1. Push";
+        cout &lt;&lt; "\n2. Pop";
+        cout &lt;&lt; "\n3. Peek (PIP)";
+        cout &lt;&lt; "\n4. Change";
+        cout &lt;&lt; "\n5. Display";
+        cout &lt;&lt; "\n6. Exit";
+        cout &lt;&lt; "\nEnter your choice: ";
+        cin &gt;&gt; choice;
+
+        switch(choice)
+        {
+            case 1:
+                if(top == MAX-1)
+                    cout &lt;&lt; "Stack Overflow";
+                else
+                {
+                    cout &lt;&lt; "Enter element: ";
+                    cin &gt;&gt; item;
+                    stack[++top] = item;
+                    cout &lt;&lt; "Element pushed";
+                }
+                break;
+            case 2:
+                if(top == -1)
+                    cout &lt;&lt; "Stack Underflow";
+                else
+                    cout &lt;&lt; "Popped element: " &lt;&lt; stack[top--];
+                break;
+            case 3:
+                if(top == -1)
+                    cout &lt;&lt; "Stack is empty";
+                else
+                    cout &lt;&lt; "Top element: " &lt;&lt; stack[top];
+                break;
+            case 4:
+                if(top == -1)
+                    cout &lt;&lt; "Stack is empty";
+                else
+                {
+                    cout &lt;&lt; "Enter position from top: ";
+                    cin &gt;&gt; pos;
+                    if(pos &lt;= 0 || pos &gt; top+1)
+                        cout &lt;&lt; "Invalid position";
+                    else
+                    {
+                        cout &lt;&lt; "Enter new value: ";
+                        cin &gt;&gt; item;
+                        stack[top - pos + 1] = item;
+                        cout &lt;&lt; "Element changed";
+                    }
+                }
+                break;
+            case 5:
+                if(top == -1)
+                    cout &lt;&lt; "Stack is empty";
+                else
+                {
+                    cout &lt;&lt; "Stack elements:\n";
+                    for(i = top; i &gt;= 0; i--)
+                        cout &lt;&lt; stack[i] &lt;&lt; endl;
+                }
+                break;
+            case 6:
+                cout &lt;&lt; "Exit";
+                break;
+            default:
+                cout &lt;&lt; "Invalid choice";
+        }
+
+    } while(choice != 6);
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Stack using Linked List -->
+    <div class="program">
+        <details>
+            <summary>✅ Stack Using Linked List</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node
+{
+    int data;
+    node *next;
+};
+
+node *top = NULL;
+
+void push()
+{
+    int item;
+    node *newnode = new node;
+    cout &lt;&lt; "Enter element: ";
+    cin &gt;&gt; item;
+    newnode-&gt;data = item;
+    newnode-&gt;next = top;
+    top = newnode;
+    cout &lt;&lt; "Element pushed";
+}
+
+void pop()
+{
+    node *temp;
+    if(top == NULL)
+        cout &lt;&lt; "Stack Underflow";
+    else
+    {
+        temp = top;
+        cout &lt;&lt; "Popped element: " &lt;&lt; top-&gt;data;
+        top = top-&gt;next;
+        delete temp;
+    }
+}
+
+void peek()
+{
+    if(top == NULL)
+        cout &lt;&lt; "Stack is empty";
+    else
+        cout &lt;&lt; "Top element: " &lt;&lt; top-&gt;data;
+}
+
+void display()
+{
+    node *temp = top;
+    if(top == NULL)
+        cout &lt;&lt; "Stack is empty";
+    else
+    {
+        cout &lt;&lt; "Stack elements:\n";
+        while(temp != NULL)
+        {
+            cout &lt;&lt; temp-&gt;data &lt;&lt; endl;
+            temp = temp-&gt;next;
+        }
+    }
+}
+
+void main()
+{
+    int choice;
+    clrscr();
+    do
+    {
+        cout &lt;&lt; "\n\n--- STACK USING LINKED LIST ---";
+        cout &lt;&lt; "\n1. Push";
+        cout &lt;&lt; "\n2. Pop";
+        cout &lt;&lt; "\n3. Peek";
+        cout &lt;&lt; "\n4. Display";
+        cout &lt;&lt; "\n5. Exit";
+        cout &lt;&lt; "\nEnter your choice: ";
+        cin &gt;&gt; choice;
+
+        switch(choice)
+        {
+            case 1: push(); break;
+            case 2: pop(); break;
+            case 3: peek(); break;
+            case 4: display(); break;
+            case 5: cout &lt;&lt; "Exit"; break;
+            default: cout &lt;&lt; "Invalid choice";
+        }
+    } while(choice != 5);
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+  
+    <!-- Infix to Postfix using Stack -->
+    <div class="program">
+        <details>
+            <summary>✅ Infix to Postfix using Stack</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;string.h&gt;
+
+char stack[20];
+int top = -1;
+
+void push(char c)
+{
+    stack[++top] = c;
+}
+
+char pop()
+{
+    if(top == -1)
+        return '#';
+    else
+        return stack[top--];
+}
+
+int precedence(char c)
+{
+    if(c == '^') return 3;
+    if(c == '*' || c == '/') return 2;
+    if(c == '+' || c == '-') return 1;
+    return 0;
+}
+
+void main()
+{
+    char infix[20], postfix[20], c;
+    int i = 0, k = 0;
+    clrscr();
+
+    cout &lt;&lt; "Enter Infix Expression: ";
+    cin &gt;&gt; infix;
+
+    while((c = infix[i++]) != '\0')
+    {
+        if((c &gt;= 'a' &amp;&amp; c &lt;= 'z') || (c &gt;= 'A' &amp;&amp; c &lt;= 'Z'))
+            postfix[k++] = c;
+        else if(c == '(')
+            push(c);
+        else if(c == ')')
+        {
+            while(stack[top] != '(')
+                postfix[k++] = pop();
+            top--; // remove '('
+        }
+        else
+        {
+            while(top != -1 &amp;&amp; precedence(stack[top]) &gt;= precedence(c))
+                postfix[k++] = pop();
+            push(c);
+        }
+    }
+
+    while(top != -1)
+        postfix[k++] = pop();
+
+    postfix[k] = '\0';
+    cout &lt;&lt; "Postfix Expression: " &lt;&lt; postfix;
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Linear Queue -->
+    <div class="program">
+        <details>
+            <summary>✅ Linear Queue (Array)</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#define MAX 5
+
+int queue[MAX];
+int front = -1, rear = -1;
+
+void enqueue(int x)
+{
+    if(rear == MAX-1)
+        cout &lt;&lt; "Queue Overflow";
+    else
+    {
+        if(front == -1) front = 0;
+        queue[++rear] = x;
+        cout &lt;&lt; "Inserted: " &lt;&lt; x;
+    }
+}
+
+void dequeue()
+{
+    if(front == -1 || front &gt; rear)
+        cout &lt;&lt; "Queue Underflow";
+    else
+        cout &lt;&lt; "Deleted: " &lt;&lt; queue[front++];
+}
+
+void display()
+{
+    if(front == -1 || front &gt; rear)
+        cout &lt;&lt; "Queue is empty";
+    else
+    {
+        cout &lt;&lt; "Queue elements:\n";
+        for(int i = front; i &lt;= rear; i++)
+            cout &lt;&lt; queue[i] &lt;&lt; " ";
+    }
+}
+
+void main()
+{
+    int choice, item;
+    clrscr();
+    do
+    {
+        cout &lt;&lt; "\n\n--- QUEUE OPERATIONS ---";
+        cout &lt;&lt; "\n1. Enqueue";
+        cout &lt;&lt; "\n2. Dequeue";
+        cout &lt;&lt; "\n3. Display";
+        cout &lt;&lt; "\n4. Exit";
+        cout &lt;&lt; "\nEnter choice: ";
+        cin &gt;&gt; choice;
+
+        switch(choice)
+        {
+            case 1: cout &lt;&lt; "Enter element: "; cin &gt;&gt; item; enqueue(item); break;
+            case 2: dequeue(); break;
+            case 3: display(); break;
+            case 4: cout &lt;&lt; "Exit"; break;
+            default: cout &lt;&lt; "Invalid choice";
+        }
+    } while(choice != 4);
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Queue Using Linked List -->
+    <div class="program">
+        <details>
+            <summary>✅ Queue Using Linked List</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node
+{
+    int data;
+    node *next;
+};
+
+node *front = NULL, *rear = NULL;
+
+void enqueue(int x)
+{
+    node *newnode = new node;
+    newnode-&gt;data = x;
+    newnode-&gt;next = NULL;
+    if(rear == NULL)
+        front = rear = newnode;
+    else
+    {
+        rear-&gt;next = newnode;
+        rear = newnode;
+    }
+    cout &lt;&lt; "Inserted: " &lt;&lt; x;
+}
+
+void dequeue()
+{
+    if(front == NULL)
+        cout &lt;&lt; "Queue Underflow";
+    else
+    {
+        node *temp = front;
+        cout &lt;&lt; "Deleted: " &lt;&lt; temp-&gt;data;
+        front = front-&gt;next;
+        if(front == NULL) rear = NULL;
+        delete temp;
+    }
+}
+
+void display()
+{
+    if(front == NULL)
+        cout &lt;&lt; "Queue is empty";
+    else
+    {
+        node *temp = front;
+        cout &lt;&lt; "Queue elements:\n";
+        while(temp != NULL)
+        {
+            cout &lt;&lt; temp-&gt;data &lt;&lt; " ";
+            temp = temp-&gt;next;
+        }
+    }
+}
+
+void main()
+{
+    int choice, item;
+    clrscr();
+    do
+    {
+        cout &lt;&lt; "\n\n--- QUEUE USING LINKED LIST ---";
+        cout &lt;&lt; "\n1. Enqueue";
+        cout &lt;&lt; "\n2. Dequeue";
+        cout &lt;&lt; "\n3. Display";
+        cout &lt;&lt; "\n4. Exit";
+        cout &lt;&lt; "\nEnter choice: ";
+        cin &gt;&gt; choice;
+
+        switch(choice)
+        {
+            case 1: cout &lt;&lt; "Enter element: "; cin &gt;&gt; item; enqueue(item); break;
+            case 2: dequeue(); break;
+            case 3: display(); break;
+            case 4: cout &lt;&lt; "Exit"; break;
+            default: cout &lt;&lt; "Invalid choice";
+        }
+    } while(choice != 4);
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Singly Linked List -->
+    <div class="program">
+        <details>
+            <summary>✅ Singly Linked List</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node
+{
+    int data;
+    node *next;
+};
+
+node *head = NULL;
+
+void insert_at_end(int x)
+{
+    node *newnode = new node;
+    newnode-&gt;data = x;
+    newnode-&gt;next = NULL;
+    if(head == NULL)
+        head = newnode;
+    else
+    {
+        node *temp = head;
+        while(temp-&gt;next != NULL)
+            temp = temp-&gt;next;
+        temp-&gt;next = newnode;
+    }
+    cout &lt;&lt; "Node inserted";
+}
+
+void display()
+{
+    node *temp = head;
+    if(head == NULL)
+        cout &lt;&lt; "List is empty";
+    else
+    {
+        cout &lt;&lt; "Linked List elements:\n";
+        while(temp != NULL)
+        {
+            cout &lt;&lt; temp-&gt;data &lt;&lt; " ";
+            temp = temp-&gt;next;
+        }
+    }
+}
+
+void main()
+{
+    int choice, item;
+    clrscr();
+    do
+    {
+        cout &lt;&lt; "\n\n--- SINGLY LINKED LIST ---";
+        cout &lt;&lt; "\n1. Insert at End";
+        cout &lt;&lt; "\n2. Display";
+        cout &lt;&lt; "\n3. Exit";
+        cout &lt;&lt; "\nEnter choice: ";
+        cin &gt;&gt; choice;
+
+        switch(choice)
+        {
+            case 1: cout &lt;&lt; "Enter element: "; cin &gt;&gt; item; insert_at_end(item); break;
+            case 2: display(); break;
+            case 3: cout &lt;&lt; "Exit"; break;
+            default: cout &lt;&lt; "Invalid choice";
+        }
+    } while(choice != 3);
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+    <!-- Infix to Postfix using Stack -->
+    <div class="program">
+        <details>
+            <summary>✅ Infix to Postfix using Stack</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;string.h&gt;
+
+char stack[20];
+int top = -1;
+
+void push(char c)
+{
+    stack[++top] = c;
+}
+
+char pop()
+{
+    if(top == -1)
+        return '#';
+    else
+        return stack[top--];
+}
+
+int precedence(char c)
+{
+    if(c == '^') return 3;
+    if(c == '*' || c == '/') return 2;
+    if(c == '+' || c == '-') return 1;
+    return 0;
+}
+
+void main()
+{
+    char infix[20], postfix[20], c;
+    int i = 0, k = 0;
+    clrscr();
+
+    cout &lt;&lt; "Enter Infix Expression: ";
+    cin &gt;&gt; infix;
+
+    while((c = infix[i++]) != '\0')
+    {
+        if((c &gt;= 'a' &amp;&amp; c &lt;= 'z') || (c &gt;= 'A' &amp;&amp; c &lt;= 'Z'))
+            postfix[k++] = c;
+        else if(c == '(')
+            push(c);
+        else if(c == ')')
+        {
+            while(stack[top] != '(')
+                postfix[k++] = pop();
+            top--; // remove '('
+        }
+        else
+        {
+            while(top != -1 &amp;&amp; precedence(stack[top]) &gt;= precedence(c))
+                postfix[k++] = pop();
+            push(c);
+        }
+    }
+
+    while(top != -1)
+        postfix[k++] = pop();
+
+    postfix[k] = '\0';
+    cout &lt;&lt; "Postfix Expression: " &lt;&lt; postfix;
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Linear Queue -->
+    <div class="program">
+        <details>
+            <summary>✅ Linear Queue (Array)</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#define MAX 5
+
+int queue[MAX];
+int front = -1, rear = -1;
+
+void enqueue(int x)
+{
+    if(rear == MAX-1)
+        cout &lt;&lt; "Queue Overflow";
+    else
+    {
+        if(front == -1) front = 0;
+        queue[++rear] = x;
+        cout &lt;&lt; "Inserted: " &lt;&lt; x;
+    }
+}
+
+void dequeue()
+{
+    if(front == -1 || front &gt; rear)
+        cout &lt;&lt; "Queue Underflow";
+    else
+        cout &lt;&lt; "Deleted: " &lt;&lt; queue[front++];
+}
+
+void display()
+{
+    if(front == -1 || front &gt; rear)
+        cout &lt;&lt; "Queue is empty";
+    else
+    {
+        cout &lt;&lt; "Queue elements:\n";
+        for(int i = front; i &lt;= rear; i++)
+            cout &lt;&lt; queue[i] &lt;&lt; " ";
+    }
+}
+
+void main()
+{
+    int choice, item;
+    clrscr();
+    do
+    {
+        cout &lt;&lt; "\n\n--- QUEUE OPERATIONS ---";
+        cout &lt;&lt; "\n1. Enqueue";
+        cout &lt;&lt; "\n2. Dequeue";
+        cout &lt;&lt; "\n3. Display";
+        cout &lt;&lt; "\n4. Exit";
+        cout &lt;&lt; "\nEnter choice: ";
+        cin &gt;&gt; choice;
+
+        switch(choice)
+        {
+            case 1: cout &lt;&lt; "Enter element: "; cin &gt;&gt; item; enqueue(item); break;
+            case 2: dequeue(); break;
+            case 3: display(); break;
+            case 4: cout &lt;&lt; "Exit"; break;
+            default: cout &lt;&lt; "Invalid choice";
+        }
+    } while(choice != 4);
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Queue Using Linked List -->
+    <div class="program">
+        <details>
+            <summary>✅ Queue Using Linked List</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node
+{
+    int data;
+    node *next;
+};
+
+node *front = NULL, *rear = NULL;
+
+void enqueue(int x)
+{
+    node *newnode = new node;
+    newnode-&gt;data = x;
+    newnode-&gt;next = NULL;
+    if(rear == NULL)
+        front = rear = newnode;
+    else
+    {
+        rear-&gt;next = newnode;
+        rear = newnode;
+    }
+    cout &lt;&lt; "Inserted: " &lt;&lt; x;
+}
+
+void dequeue()
+{
+    if(front == NULL)
+        cout &lt;&lt; "Queue Underflow";
+    else
+    {
+        node *temp = front;
+        cout &lt;&lt; "Deleted: " &lt;&lt; temp-&gt;data;
+        front = front-&gt;next;
+        if(front == NULL) rear = NULL;
+        delete temp;
+    }
+}
+
+void display()
+{
+    if(front == NULL)
+        cout &lt;&lt; "Queue is empty";
+    else
+    {
+        node *temp = front;
+        cout &lt;&lt; "Queue elements:\n";
+        while(temp != NULL)
+        {
+            cout &lt;&lt; temp-&gt;data &lt;&lt; " ";
+            temp = temp-&gt;next;
+        }
+    }
+}
+
+void main()
+{
+    int choice, item;
+    clrscr();
+    do
+    {
+        cout &lt;&lt; "\n\n--- QUEUE USING LINKED LIST ---";
+        cout &lt;&lt; "\n1. Enqueue";
+        cout &lt;&lt; "\n2. Dequeue";
+        cout &lt;&lt; "\n3. Display";
+        cout &lt;&lt; "\n4. Exit";
+        cout &lt;&lt; "\nEnter choice: ";
+        cin &gt;&gt; choice;
+
+        switch(choice)
+        {
+            case 1: cout &lt;&lt; "Enter element: "; cin &gt;&gt; item; enqueue(item); break;
+            case 2: dequeue(); break;
+            case 3: display(); break;
+            case 4: cout &lt;&lt; "Exit"; break;
+            default: cout &lt;&lt; "Invalid choice";
+        }
+    } while(choice != 4);
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Singly Linked List -->
+    <div class="program">
+        <details>
+            <summary>✅ Singly Linked List</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node
+{
+    int data;
+    node *next;
+};
+
+node *head = NULL;
+
+void insert_at_end(int x)
+{
+    node *newnode = new node;
+    newnode-&gt;data = x;
+    newnode-&gt;next = NULL;
+    if(head == NULL)
+        head = newnode;
+    else
+    {
+        node *temp = head;
+        while(temp-&gt;next != NULL)
+            temp = temp-&gt;next;
+        temp-&gt;next = newnode;
+    }
+    cout &lt;&lt; "Node inserted";
+}
+
+void display()
+{
+    node *temp = head;
+    if(head == NULL)
+        cout &lt;&lt; "List is empty";
+    else
+    {
+        cout &lt;&lt; "Linked List elements:\n";
+        while(temp != NULL)
+        {
+            cout &lt;&lt; temp-&gt;data &lt;&lt; " ";
+            temp = temp-&gt;next;
+        }
+    }
+}
+
+void main()
+{
+    int choice, item;
+    clrscr();
+    do
+    {
+        cout &lt;&lt; "\n\n--- SINGLY LINKED LIST ---";
+        cout &lt;&lt; "\n1. Insert at End";
+        cout &lt;&lt; "\n2. Display";
+        cout &lt;&lt; "\n3. Exit";
+        cout &lt;&lt; "\nEnter choice: ";
+        cin &gt;&gt; choice;
+
+        switch(choice)
+        {
+            case 1: cout &lt;&lt; "Enter element: "; cin &gt;&gt; item; insert_at_end(item); break;
+            case 2: display(); break;
+            case 3: cout &lt;&lt; "Exit"; break;
+            default: cout &lt;&lt; "Invalid choice";
+        }
+    } while(choice != 3);
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+    <!-- Linear Search -->
+    <div class="program">
+        <details>
+            <summary>✅ Linear Search</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    clrscr();
+    int arr[10], n, key, flag=0;
+    cout &lt;&lt; "Enter number of elements: ";
+    cin &gt;&gt; n;
+    cout &lt;&lt; "Enter elements: ";
+    for(int i=0;i&lt;n;i++)
+        cin &gt;&gt; arr[i];
+    cout &lt;&lt; "Enter element to search: ";
+    cin &gt;&gt; key;
+
+    for(int i=0;i&lt;n;i++)
+    {
+        if(arr[i] == key)
+        {
+            cout &lt;&lt; "Element found at index " &lt;&lt; i;
+            flag = 1;
+            break;
+        }
+    }
+    if(flag == 0)
+        cout &lt;&lt; "Element not found";
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Binary Search -->
+    <div class="program">
+        <details>
+            <summary>✅ Binary Search</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    clrscr();
+    int arr[20], n, key, low, high, mid, flag=0;
+    cout &lt;&lt; "Enter number of elements: ";
+    cin &gt;&gt; n;
+    cout &lt;&lt; "Enter sorted elements: ";
+    for(int i=0;i&lt;n;i++)
+        cin &gt;&gt; arr[i];
+    cout &lt;&lt; "Enter element to search: ";
+    cin &gt;&gt; key;
+
+    low=0; high=n-1;
+    while(low &lt;= high)
+    {
+        mid = (low + high)/2;
+        if(arr[mid] == key)
+        {
+            cout &lt;&lt; "Element found at index " &lt;&lt; mid;
+            flag=1;
+            break;
+        }
+        else if(arr[mid] &lt; key)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    if(flag == 0)
+        cout &lt;&lt; "Element not found";
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Bubble Sort -->
+    <div class="program">
+        <details>
+            <summary>✅ Bubble Sort</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    clrscr();
+    int arr[20], n, i, j, temp;
+    cout &lt;&lt; "Enter number of elements: ";
+    cin &gt;&gt; n;
+    cout &lt;&lt; "Enter elements: ";
+    for(i=0;i&lt;n;i++)
+        cin &gt;&gt; arr[i];
+
+    for(i=0;i&lt;n-1;i++)
+    {
+        for(j=0;j&lt;n-i-1;j++)
+        {
+            if(arr[j] &gt; arr[j+1])
+            {
+                temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp;
+            }
+        }
+    }
+
+    cout &lt;&lt; "Sorted elements: ";
+    for(i=0;i&lt;n;i++)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Selection Sort -->
+    <div class="program">
+        <details>
+            <summary>✅ Selection Sort</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    clrscr();
+    int arr[20], n, i, j, min_idx, temp;
+    cout &lt;&lt; "Enter number of elements: ";
+    cin &gt;&gt; n;
+    cout &lt;&lt; "Enter elements: ";
+    for(i=0;i&lt;n;i++)
+        cin &gt;&gt; arr[i];
+
+    for(i=0;i&lt;n-1;i++)
+    {
+        min_idx = i;
+        for(j=i+1;j&lt;n;j++)
+        {
+            if(arr[j] &lt; arr[min_idx])
+                min_idx = j;
+        }
+        temp = arr[i];
+        arr[i] = arr[min_idx];
+        arr[min_idx] = temp;
+    }
+
+    cout &lt;&lt; "Sorted elements: ";
+    for(i=0;i&lt;n;i++)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Insertion Sort -->
+    <div class="program">
+        <details>
+            <summary>✅ Insertion Sort</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    clrscr();
+    int arr[20], n, i, j, key;
+    cout &lt;&lt; "Enter number of elements: ";
+    cin &gt;&gt; n;
+    cout &lt;&lt; "Enter elements: ";
+    for(i=0;i&lt;n;i++)
+        cin &gt;&gt; arr[i];
+
+    for(i=1;i&lt;n;i++)
+    {
+        key = arr[i];
+        j = i - 1;
+        while(j &gt;= 0 &amp;&amp; arr[j] &gt; key)
+        {
+            arr[j+1] = arr[j];
+            j--;
+        }
+        arr[j+1] = key;
+    }
+
+    cout &lt;&lt; "Sorted elements: ";
+    for(i=0;i&lt;n;i++)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Graph BFS -->
+    <div class="program">
+        <details>
+            <summary>✅ Graph BFS (Adjacency Matrix)</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+
+void BFS(int graph[10][10], int n, int start)
+{
+    int visited[10]={0}, queue[10], front=0, rear=0;
+    queue[rear++] = start;
+    visited[start] = 1;
+    cout &lt;&lt; "BFS traversal: ";
+
+    while(front &lt; rear)
+    {
+        int v = queue[front++];
+        cout &lt;&lt; v &lt;&lt; " ";
+        for(int i=0;i&lt;n;i++)
+        {
+            if(graph[v][i] &amp;&amp; !visited[i])
+            {
+                queue[rear++] = i;
+                visited[i] = 1;
+            }
+        }
+    }
+}
+
+void main()
+{
+    clrscr();
+    int n, graph[10][10];
+    cout &lt;&lt; "Enter number of vertices: ";
+    cin &gt;&gt; n;
+    cout &lt;&lt; "Enter adjacency matrix:\n";
+    for(int i=0;i&lt;n;i++)
+        for(int j=0;j&lt;n;j++)
+            cin &gt;&gt; graph[i][j];
+
+    BFS(graph, n, 0);
+    getch();
+}</code></pre>
+        </details>
+    </div>
+    <!-- Graph DFS (Adjacency Matrix) -->
+    <div class="program">
+        <details>
+            <summary>✅ Graph DFS (Adjacency Matrix)</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+
+void DFS(int graph[10][10], int n, int start, int visited[])
+{
+    visited[start] = 1;
+    cout &lt;&lt; start &lt;&lt; " ";
+    for(int i=0;i&lt;n;i++)
+    {
+        if(graph[start][i] &amp;&amp; !visited[i])
+            DFS(graph, n, i, visited);
+    }
+}
+
+void main()
+{
+    clrscr();
+    int n, graph[10][10], visited[10]={0};
+    cout &lt;&lt; "Enter number of vertices: ";
+    cin &gt;&gt; n;
+    cout &lt;&lt; "Enter adjacency matrix:\n";
+    for(int i=0;i&lt;n;i++)
+        for(int j=0;j&lt;n;j++)
+            cin &gt;&gt; graph[i][j];
+
+    cout &lt;&lt; "DFS traversal: ";
+    DFS(graph, n, 0, visited);
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Prim's Algorithm -->
+    <div class="program">
+        <details>
+            <summary>✅ Prim's Algorithm</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    clrscr();
+    int n, cost[10][10], selected[10]={0};
+    int i, j, min, x, y, edges=0;
+    cout &lt;&lt; "Enter number of vertices: ";
+    cin &gt;&gt; n;
+    cout &lt;&lt; "Enter cost matrix:\n";
+    for(i=0;i&lt;n;i++)
+        for(j=0;j&lt;n;j++)
+            cin &gt;&gt; cost[i][j];
+
+    selected[0] = 1;
+    cout &lt;&lt; "Edges in MST:\n";
+
+    while(edges &lt; n-1)
+    {
+        min = 999;
+        x = y = 0;
+        for(i=0;i&lt;n;i++)
+        {
+            if(selected[i])
+            {
+                for(j=0;j&lt;n;j++)
+                {
+                    if(!selected[j] &amp;&amp; cost[i][j])
+                    {
+                        if(cost[i][j] &lt; min)
+                        {
+                            min = cost[i][j];
+                            x = i; y = j;
+                        }
+                    }
+                }
+            }
+        }
+        cout &lt;&lt; x &lt;&lt; " - " &lt;&lt; y &lt;&lt; " = " &lt;&lt; min &lt;&lt; "\n";
+        selected[y] = 1;
+        edges++;
+    }
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Floyd's Algorithm -->
+    <div class="program">
+        <details>
+            <summary>✅ Floyd's Algorithm</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    clrscr();
+    int n, dist[10][10], i, j, k;
+    cout &lt;&lt; "Enter number of vertices: ";
+    cin &gt;&gt; n;
+    cout &lt;&lt; "Enter cost matrix (999 for no edge):\n";
+    for(i=0;i&lt;n;i++)
+        for(j=0;j&lt;n;j++)
+            cin &gt;&gt; dist[i][j];
+
+    for(k=0;k&lt;n;k++)
+        for(i=0;i&lt;n;i++)
+            for(j=0;j&lt;n;j++)
+                if(dist[i][k]+dist[k][j] &lt; dist[i][j])
+                    dist[i][j] = dist[i][k]+dist[k][j];
+
+    cout &lt;&lt; "Shortest distance matrix:\n";
+    for(i=0;i&lt;n;i++)
+    {
+        for(j=0;j&lt;n;j++)
+            cout &lt;&lt; dist[i][j] &lt;&lt; " ";
+        cout &lt;&lt; "\n";
+    }
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- Binary Tree Traversals -->
+    <div class="program">
+        <details>
+            <summary>✅ Binary Tree Traversals (Inorder, Preorder, Postorder)</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node
+{
+    int data;
+    Node *left, *right;
+};
+
+Node* createNode(int value)
+{
+    Node* newNode = (Node*)malloc(sizeof(Node));
+    newNode-&gt;data = value;
+    newNode-&gt;left = newNode-&gt;right = NULL;
+    return newNode;
+}
+
+void inorder(Node* root)
+{
+    if(root)
+    {
+        inorder(root-&gt;left);
+        cout &lt;&lt; root-&gt;data &lt;&lt; " ";
+        inorder(root-&gt;right);
+    }
+}
+
+void preorder(Node* root)
+{
+    if(root)
+    {
+        cout &lt;&lt; root-&gt;data &lt;&lt; " ";
+        preorder(root-&gt;left);
+        preorder(root-&gt;right);
+    }
+}
+
+void postorder(Node* root)
+{
+    if(root)
+    {
+        postorder(root-&gt;left);
+        postorder(root-&gt;right);
+        cout &lt;&lt; root-&gt;data &lt;&lt; " ";
+    }
+}
+
+void main()
+{
+    clrscr();
+    Node *root = createNode(1);
+    root-&gt;left = createNode(2);
+    root-&gt;right = createNode(3);
+    root-&gt;left-&gt;left = createNode(4);
+    root-&gt;left-&gt;right = createNode(5);
+
+    cout &lt;&lt; "Inorder: ";
+    inorder(root);
+    cout &lt;&lt; "\nPreorder: ";
+    preorder(root);
+    cout &lt;&lt; "\nPostorder: ";
+    postorder(root);
+    getch();
+}</code></pre>
+        </details>
+    </div>
+
+    <!-- BST Operations -->
+    <div class="program">
+        <details>
+            <summary>✅ Binary Search Tree (Insert & Inorder)</summary>
+            <pre><code>#include &lt;iostream.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node
+{
+    int data;
+    Node *left, *right;
+};
+
+Node* insert(Node* root, int value)
+{
+    if(!root) return (Node*)malloc(sizeof(Node))-&gt;data=value, (Node*)malloc(sizeof(Node))-&gt;left=NULL, (Node*)malloc(sizeof(Node))-&gt;right=NULL, (Node*)malloc(sizeof(Node));
+    if(value &lt; root-&gt;data)
+        root-&gt;left = insert(root-&gt;left, value);
+    else if(value &gt; root-&gt;data)
+        root-&gt;right = insert(root-&gt;right, value);
+    return root;
+}
+
+void inorder(Node* root)
+{
+    if(root)
+    {
+        inorder(root-&gt;left);
+        cout &lt;&lt; root-&gt;data &lt;&lt; " ";
+        inorder(root-&gt;right);
+    }
+}
+
+void main()
+{
+    clrscr();
+    Node* root = NULL;
+    int n, val;
+    cout &lt;&lt; "Enter number of nodes: ";
+    cin &gt;&gt; n;
+    for(int i=0;i&lt;n;i++)
+    {
+        cout &lt;&lt; "Enter value: ";
+        cin &gt;&gt; val;
+        root = insert(root, val);
+    }
+
+    cout &lt;&lt; "Inorder traversal: ";
+    inorder(root);
+    getch();
+}</code></pre>
+        </details>
+    </div>
+</body>
+</html>
+
